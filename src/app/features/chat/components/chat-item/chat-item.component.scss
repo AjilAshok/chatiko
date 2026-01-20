@@ -1,0 +1,131 @@
+@import 'styles/variables';
+
+.chat-item {
+    display: flex;
+    align-items: center;
+    padding: 0 15px; // 15px padding
+    height: 72px;
+    background-color: #fff;
+    cursor: pointer;
+    position: relative;
+
+    &:hover {
+        background-color: #f5f6f6;
+
+        .actions-hover {
+            display: block; // If we add hover actions later
+        }
+    }
+}
+
+.avatar {
+    height: 49px;
+    width: 49px;
+    border-radius: 50%;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.chat-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    border-bottom: 1px solid $border-color;
+    padding-right: 15px; // Balance padding
+    overflow: hidden; // For text ellipsis
+}
+
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3px;
+
+    .chat-name {
+        font-size: 17px;
+        color: #111b21;
+        font-weight: 400; // Not bold in new design
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .chat-time {
+        font-size: 12px;
+        color: #667781;
+    }
+}
+
+.chat-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .chat-last-message {
+        font-size: 14px;
+        color: #667781;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        flex: 1;
+        margin-right: 10px;
+    }
+
+    .chat-status {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+
+        .pin-icon {
+            font-size: 16px;
+            color: #8696a0;
+            transform: rotate(45deg);
+        }
+
+        .unread-badge {
+            background-color: #25d366;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 500;
+            border-radius: 50%;
+            min-width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+
+        .actions-hover {
+            display: none;
+            position: absolute;
+            right: 15px;
+            background: #fff;
+            box-shadow: -10px 0 10px #fff;
+            gap: 5px;
+
+            span {
+                font-size: 20px;
+                color: #8696a0;
+                padding: 2px;
+                border-radius: 50%;
+
+                &:hover {
+                    color: #111b21;
+                    background-color: rgba(0, 0, 0, 0.05);
+                }
+            }
+        }
+    }
+}
+
+.chat-item:hover .actions-hover {
+    display: flex;
+}
+
+.chat-time.unread {
+    color: #25d366;
+    font-weight: 500;
+}

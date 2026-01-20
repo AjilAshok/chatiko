@@ -1,0 +1,45 @@
+<div class="login-container">
+    <div class="login-header">
+        <div class="logo">
+            <span class="material-icons">chat</span>
+            <h1>Chatiko Web</h1>
+        </div>
+    </div>
+
+    <div class="login-card">
+        <div class="step-container" *ngIf="step === 'phone'">
+            <h2>Enter your phone number</h2>
+            <p class="description">Select your country and enter your phone number to getting started.</p>
+
+            <div class="input-group">
+                <select disabled>
+                    <option>United States (+1)</option>
+                    <option selected>India (+91)</option>
+                </select>
+                <input type="tel" placeholder="Phone number" [(ngModel)]="phoneNumber" (keyup.enter)="sendOtp()">
+            </div>
+
+            <button class="btn-primary" [disabled]="!phoneNumber" (click)="sendOtp()">
+                <span *ngIf="!isLoading">NEXT</span>
+                <span *ngIf="isLoading">SENDING...</span>
+            </button>
+        </div>
+
+        <div class="step-container" *ngIf="step === 'otp'">
+            <h2>Verify your number</h2>
+            <p class="description">Enter the code sent to <b>{{ phoneNumber }}</b></p>
+
+            <div class="input-group">
+                <input type="text" placeholder="--- ---" [(ngModel)]="otp" maxlength="4" class="otp-input"
+                    (keyup.enter)="verifyOtp()">
+            </div>
+
+            <button class="btn-primary" [disabled]="otp.length !== 4" (click)="verifyOtp()">
+                <span *ngIf="!isLoading">VERIFY</span>
+                <span *ngIf="isLoading">VERIFYING...</span>
+            </button>
+
+            <button class="btn-link" (click)="step = 'phone'">Change Phone Number</button>
+        </div>
+    </div>
+</div>

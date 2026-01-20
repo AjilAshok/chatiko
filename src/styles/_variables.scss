@@ -1,0 +1,30 @@
+// WhatsApp Color Scheme
+$primary: #00a884;
+$secondary: #008069;
+$bg-default: #111b21;
+$bg-secondary: #202c33;
+$bg-chat: #0b141a; // Dark mode background roughly
+$incoming-bubble: #202c33;
+$outgoing-bubble: #005c4b;
+$text-primary: #e9edef;
+$text-secondary: #8696a0;
+$system-message: #182229;
+
+// Light Mode (Default as requested in prompt, usually #075E54 is old android, Web uses lighter)
+// The prompt asked for:
+// Primary: #075E54
+// Secondary: #128C7E
+// Chat Background: #E5DDD5
+// Incoming Bubble: #FFFFFF
+// Outgoing Bubble: #DCF8C6
+
+$wa-primary: #075E54;
+$wa-secondary: #128C7E;
+$wa-bg-chat: #E5DDD5; // Needs pattern usually
+$wa-incoming: #FFFFFF;
+$wa-outgoing: #DCF8C6;
+$wa-header: #EDEDED;
+$wa-sidebar-bg: #FFFFFF;
+$wa-input-bg: #F0F0F0;
+
+$border-color: #ddd;

@@ -1,0 +1,13 @@
+@import 'styles/variables';
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Roboto', sans-serif; // Standard for WhatsApp
+    background-color: #d1d7db; // Background behind the app container
+}
+
+* {
+    box-sizing: border-box;
+}

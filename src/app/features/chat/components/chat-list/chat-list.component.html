@@ -1,0 +1,27 @@
+<div class="chat-sidebar">
+    <!-- Header -->
+    <div class="sidebar-header">
+        <div class="avatar-container" (click)="goToProfile()">
+            <img [src]="userProfilePic" alt="Profile" class="avatar">
+        </div>
+        <div class="actions">
+            <span class="material-icons action-icon" (click)="openStatus.emit()">data_usage</span> <!-- Status -->
+            <span class="material-icons action-icon" (click)="startNewChat()">chat</span> <!-- New Chat -->
+            <span class="material-icons action-icon">more_vert</span> <!-- Menu -->
+        </div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-container">
+        <div class="search-bar">
+            <span class="material-icons search-icon">search</span>
+            <input type="text" placeholder="Search or start new chat" [(ngModel)]="searchText">
+        </div>
+    </div>
+
+    <!-- Chat List -->
+    <div class="chat-list" [@listAnimation]="(filteredChats | async)?.length">
+        <app-chat-item *ngFor="let chat of filteredChats | async" [chat]="chat" (click)="selectChat(chat)"
+            (pin)="onPinChat(chat)" (archive)="onArchiveChat(chat)"></app-chat-item>
+    </div>
+</div>

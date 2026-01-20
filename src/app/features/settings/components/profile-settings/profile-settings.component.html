@@ -1,0 +1,29 @@
+<div class="profile-container">
+    <div class="header">
+        <h2>Profile</h2>
+    </div>
+
+    <div class="profile-content" *ngIf="user">
+        <div class="avatar-section">
+            <img [src]="user.avatar" class="avatar" alt="Profile">
+            <!-- Mock functionality for now -->
+            <small>Change Profile Photo</small>
+        </div>
+
+        <div class="input-group">
+            <label>Your Name</label>
+            <input type="text" [(ngModel)]="name">
+            <p class="hint">This is not your username or pin. This name will be visible to your WhatsApp contacts.</p>
+        </div>
+
+        <div class="input-group">
+            <label>About</label>
+            <input type="text" [(ngModel)]="about">
+        </div>
+
+        <div class="actions">
+            <button class="btn-save" (click)="saveProfile()">Save</button>
+            <button class="btn-logout" (click)="logout()">Logout</button>
+        </div>
+    </div>
+</div>

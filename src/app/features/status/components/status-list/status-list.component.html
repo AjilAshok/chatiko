@@ -1,0 +1,33 @@
+<div class="status-sidebar">
+    <div class="status-header-nav">
+        <span class="material-icons back-btn" (click)="close.emit()">arrow_back</span>
+        <h2>Status</h2>
+    </div>
+
+    <div class="header">
+        <div class="my-status" (click)="addStatus()">
+            <div class="avatar-container">
+                <img src="https://ui-avatars.com/api/?name=Me&background=random" class="avatar" alt="My Status">
+                <span class="plus-icon">+</span>
+            </div>
+            <div class="details">
+                <span class="name">My Status</span>
+                <span class="time">No updates</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider">RECENT</div>
+
+    <div class="status-list">
+        <div class="status-item" *ngFor="let status of statuses$ | async" (click)="onViewStatus(status)">
+            <div class="avatar-container ring" [class.viewed]="status.allViewed">
+                <img [src]="status.userAvatar" class="avatar" [alt]="status.userName">
+            </div>
+            <div class="details">
+                <span class="name">{{ status.userName }}</span>
+                <span class="time">{{ status.lastUpdate | date:'shortTime' }}</span>
+            </div>
+        </div>
+    </div>
+</div>

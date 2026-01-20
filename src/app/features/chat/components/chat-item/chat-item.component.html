@@ -1,0 +1,22 @@
+<div class="chat-item">
+    <img [src]="chat.avatar" class="avatar" alt="Avatar">
+    <div class="chat-info">
+        <div class="chat-header">
+            <span class="chat-name">{{ chat.name }}</span>
+            <span class="chat-time" [class.unread]="chat.unreadCount > 0">{{ chat.lastMessageTime | date:'HH:mm'
+                }}</span>
+        </div>
+        <div class="chat-details">
+            <span class="chat-last-message">{{ chat.lastMessage }}</span>
+            <div class="chat-status">
+                <span class="material-icons pin-icon" *ngIf="chat.isPinned">push_pin</span>
+                <span class="unread-badge" *ngIf="chat.unreadCount > 0">{{ chat.unreadCount }}</span>
+                <div class="actions-hover">
+                    <span class="material-icons" (click)="onPin($event)">{{ chat.isPinned ? 'push_pin' : 'push_pin'
+                        }}</span>
+                    <span class="material-icons" (click)="onArchive($event)">archive</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

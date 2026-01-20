@@ -1,0 +1,26 @@
+<div class="message-container" [ngClass]="{'sent': message.isMe, 'received': !message.isMe}">
+    <div class="bubble">
+        <div class="message-content">
+            {{ message.text }}
+        </div>
+        <div class="message-meta">
+            <span class="time">{{ message.timestamp | date:'HH:mm' }}</span>
+            <span class="status-icon" *ngIf="message.isMe">
+                <span class="material-icons done-all" *ngIf="message.status === 'read'">done_all</span>
+                <span class="material-icons done" *ngIf="message.status !== 'read'">done</span>
+            </span>
+        </div>
+
+        <!-- Reactions Display -->
+        <div class="reactions-wrapper" *ngIf="message.reactions && message.reactions.length > 0">
+            <span class="reaction-tag" *ngFor="let reaction of message.reactions">
+                {{ reaction.emoji }} {{ reaction.count > 1 ? reaction.count : '' }}
+            </span>
+        </div>
+
+        <!-- Add Reaction Button (Hover) -->
+        <div class="reaction-trigger" (click)="toggleReactionPicker()">
+            <span class="material-icons">add_reaction</span>
+        </div>
+    </div>
+</div>

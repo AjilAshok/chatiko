@@ -1,0 +1,53 @@
+<div class="chat-container" *ngIf="activeChat$ | async as chat; else noChat">
+    <!-- Header -->
+    <div class="chat-header">
+        <div class="contact-info">
+            <img [src]="chat.avatar" class="avatar" alt="Avatar">
+            <div class="details">
+                <span class="name">{{ chat.name }}</span>
+                <span class="status" *ngIf="chat.online">online</span>
+            </div>
+        </div>
+        <div class="actions">
+            <span class="material-icons">search</span>
+            <span class="material-icons">more_vert</span>
+        </div>
+    </div>
+
+    <!-- Messages -->
+    <div class="messages-container" #scrollContainer>
+        <div class="date-divider">
+            <span>TODAY</span>
+        </div>
+        <app-message-bubble *ngFor="let msg of messages$ | async" [message]="msg"
+            (addReaction)="onAddReaction(msg.id, $event)">
+        </app-message-bubble>
+    </div>
+
+    <!-- Input -->
+    <div class="chat-footer">
+        <div class="emoji-container" *ngIf="showEmojiPicker">
+            <emoji-mart (emojiClick)="addEmoji($event)" [darkMode]="false"></emoji-mart>
+        </div>
+
+        <span class="material-icons icon-btn" (click)="toggleEmojiPicker()">sentiment_satisfied_alt</span>
+        <span class="material-icons icon-btn">attach_file</span>
+
+        <div class="input-container">
+            <input type="text" placeholder="Type a message" [(ngModel)]="newMessage" (keyup.enter)="sendMessage()">
+        </div>
+
+        <span class="material-icons icon-btn" *ngIf="!newMessage">mic</span>
+        <span class="material-icons icon-btn" *ngIf="newMessage" (click)="sendMessage()">send</span>
+    </div>
+</div>
+
+<ng-template #noChat>
+    <div class="no-chat-selected">
+        <div class="empty-state">
+            <img src="assets/wa-web-intro.png" alt="" style="display:none">
+            <h1>Chatiko for Web</h1>
+            <p>Send and receive messages without keeping your phone online.</p>
+        </div>
+    </div>
+</ng-template>

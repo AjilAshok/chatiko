@@ -1,0 +1,16 @@
+<div class="app-container">
+    <div class="background-strip"></div>
+    <div class="main-window">
+        <div class="sidebar-area">
+            <app-chat-list *ngIf="sidebarView === 'chats'" (openStatus)="openStatusList()"></app-chat-list>
+            <app-status-list *ngIf="sidebarView === 'status'" (close)="closeStatusList()"
+                (viewStatus)="openStatusViewer($event)"></app-status-list>
+        </div>
+        <div class="chat-area">
+            <app-chat-window></app-chat-window>
+        </div>
+    </div>
+
+    <!-- Status Viewer Overlay -->
+    <app-status-viewer *ngIf="viewingStatus" [status]="viewingStatus" (close)="closeStatusViewer()"></app-status-viewer>
+</div>

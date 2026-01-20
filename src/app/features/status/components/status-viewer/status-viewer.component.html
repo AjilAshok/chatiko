@@ -1,0 +1,33 @@
+<div class="viewer-container">
+    <div class="progress-bars">
+        <div class="bar-container" *ngFor="let item of status.items; let i = index">
+            <div class="bar" [style.width.%]="i < currentIndex ? 100 : (i === currentIndex ? progress : 0)"></div>
+        </div>
+    </div>
+
+    <div class="header">
+        <div class="user-info">
+            <img [src]="status.userAvatar" class="avatar">
+            <div class="text">
+                <span class="name">{{ status.userName }}</span>
+                <span class="time">{{ currentItem.timestamp | date:'shortTime' }}</span>
+            </div>
+        </div>
+        <span class="material-icons close-btn" (click)="close.emit()">close</span>
+    </div>
+
+    <div class="content-area">
+        <div class="click-area left" (click)="prev()"></div>
+        <div class="click-area right" (click)="next()"></div>
+
+        <!-- Image Content -->
+        <img *ngIf="currentItem.type === 'image'" [src]="currentItem.content" class="main-image">
+
+        <!-- Text Content -->
+        <div *ngIf="currentItem.type === 'text'" class="text-status" [style.background-color]="currentItem.color">
+            <p>{{ currentItem.content }}</p>
+        </div>
+
+        <div class="caption" *ngIf="currentItem.caption">{{ currentItem.caption }}</div>
+    </div>
+</div>
